@@ -1042,10 +1042,15 @@
       }
 
       .grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 28px;
       }
 
       .card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr);
+        min-height: 132px;
         border: 2px solid var(--ink);
         border-radius: 14px;
         background: var(--white);
@@ -1064,7 +1069,11 @@
       }
 
       .thumb {
-        border-bottom: 2px solid var(--ink);
+        height: 100%;
+        min-height: 132px;
+        aspect-ratio: auto;
+        border: 0;
+        border-right: 2px solid var(--ink);
         background: var(--paper-2);
       }
 
@@ -1079,6 +1088,63 @@
       .card:hover .thumb img {
         filter: none;
         transform: scale(1.03);
+      }
+
+      .card .play-badge {
+        display: none;
+      }
+
+      .card .card-original,
+      .card .synopsis,
+      .card .tags {
+        display: none;
+      }
+
+      .card-body {
+        justify-content: center;
+        padding: 16px 18px 14px;
+      }
+
+      .card h3 {
+        font-size: 1.02rem;
+        line-height: 1.2;
+      }
+
+      .card-meta {
+        margin-top: 10px;
+        padding-top: 0;
+        font-size: 0.74rem;
+      }
+
+      .card-meta span:nth-child(3) {
+        display: none;
+      }
+
+      .card-body::after {
+        content: "View details →";
+        margin-top: 10px;
+        color: var(--teal-deep);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .card-open {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: inherit;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .card-open:focus-visible {
+        outline: 3px solid var(--brick);
+        outline-offset: -4px;
       }
 
       .ep-badge {
@@ -1172,6 +1238,139 @@
 
       .empty {
         color: var(--ink-soft);
+      }
+
+      /* ---------- Episode modal ---------- */
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      .episode-modal {
+        width: min(760px, calc(100vw - 32px));
+        max-height: 90vh;
+        padding: 0;
+        border: 3px solid var(--ink);
+        border-radius: 16px;
+        background: var(--white);
+        color: var(--ink);
+        box-shadow: 10px 10px 0 var(--ink);
+        overflow: hidden;
+      }
+
+      .episode-modal::backdrop {
+        background: rgba(51, 38, 42, 0.6);
+        backdrop-filter: blur(3px);
+      }
+
+      .modal-panel {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+        max-height: 88vh;
+      }
+
+      .modal-media {
+        position: relative;
+        min-height: 320px;
+        border-right: 3px solid var(--ink);
+        background: var(--paper-2);
+      }
+
+      .modal-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .modal-media .ep-badge {
+        top: 12px;
+        left: 12px;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: var(--mustard);
+        color: var(--ink);
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .modal-close:hover {
+        background: var(--teal);
+      }
+
+      .modal-body {
+        overflow-y: auto;
+        padding: 28px;
+      }
+
+      .modal-body h2 {
+        margin: 0;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        line-height: 1.1;
+      }
+
+      .modal-original {
+        margin: 8px 0 0;
+        color: var(--brick);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .modal-synopsis {
+        margin: 16px 0 0;
+        color: var(--ink-soft);
+        line-height: 1.6;
+      }
+
+      .modal-body .tags {
+        margin-top: 18px;
+      }
+
+      .modal-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0 0;
+      }
+
+      .modal-meta div {
+        padding: 10px 12px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: var(--paper);
+      }
+
+      .modal-meta dt {
+        color: var(--muted);
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .modal-meta dd {
+        margin: 4px 0 0;
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .modal-link {
+        margin-top: 22px;
       }
 
       /* Accent colors sampled from each episode thumbnail. */
@@ -1363,9 +1562,64 @@
         }
       }
 
+      @media (max-width: 700px) {
+        .episode-modal {
+          width: calc(100vw - 24px);
+        }
+
+        .modal-panel {
+          display: flex;
+          flex-direction: column;
+          max-height: 86vh;
+        }
+
+        .modal-media {
+          flex: 0 0 180px;
+          min-height: 180px;
+          border-right: 0;
+          border-bottom: 3px solid var(--ink);
+        }
+
+        .modal-media img {
+          height: 180px;
+        }
+
+        .modal-body {
+          flex: 1 1 auto;
+          padding: 20px;
+        }
+
+        .modal-meta {
+          grid-template-columns: 1fr;
+        }
+      }
+
       @media (max-width: 520px) {
         .grid {
           grid-template-columns: 1fr;
+          gap: 22px;
+        }
+
+        .card {
+          grid-template-columns: 104px minmax(0, 1fr);
+          min-height: 104px;
+        }
+
+        .thumb {
+          min-height: 104px;
+        }
+
+        .card-body {
+          padding: 13px 14px 12px;
+        }
+
+        .card h3 {
+          font-size: 0.98rem;
+        }
+
+        .card-body::after {
+          margin-top: 8px;
+          font-size: 0.66rem;
         }
 
         .hero-collage {
@@ -1381,9 +1635,54 @@
           justify-content: center;
         }
 
+        .controls {
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .filters {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+        }
+
+        .filter {
+          text-align: center;
+        }
+
+        .sort-button {
+          width: 100%;
+          justify-content: center;
+        }
+
         .footer-inner {
           flex-direction: column;
           align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 380px) {
+        h1 {
+          font-size: 2.45rem;
+        }
+
+        .eyebrow {
+          padding: 6px 11px;
+          font-size: 0.66rem;
+        }
+
+        .hero {
+          padding-top: 34px;
+        }
+      }
+
+      @media (max-width: 340px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .stats div:nth-child(4) {
+          grid-column: auto;
         }
       }
     </style>
@@ -2521,6 +2820,57 @@
       </div>
     </footer>
 
+    <dialog
+      class="episode-modal"
+      id="episode-modal"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-synopsis"
+    >
+      <div class="modal-panel">
+        <button
+          class="modal-close"
+          type="button"
+          id="modal-close"
+          aria-label="Close episode details"
+        >
+          ×
+        </button>
+        <div class="modal-media">
+          <img id="modal-image" alt="" />
+          <span class="ep-badge" id="modal-ep"></span>
+        </div>
+        <div class="modal-body">
+          <p class="section-kicker">Episode details</p>
+          <h2 id="modal-title"></h2>
+          <p class="modal-original" id="modal-original" lang="es"></p>
+          <p class="modal-synopsis" id="modal-synopsis"></p>
+          <ul class="tags" id="modal-tags"></ul>
+          <dl class="modal-meta">
+            <div>
+              <dt>Published</dt>
+              <dd id="modal-date"></dd>
+            </div>
+            <div>
+              <dt>Duration</dt>
+              <dd id="modal-duration"></dd>
+            </div>
+            <div>
+              <dt>Views</dt>
+              <dd id="modal-views"></dd>
+            </div>
+          </dl>
+          <a
+            class="button button--primary modal-link"
+            id="modal-link"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >Watch on YouTube <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </dialog>
+
     <script>
       (function () {
         var buttons = Array.prototype.slice.call(
@@ -2571,6 +2921,146 @@
           sortButton.innerHTML = reversed
             ? 'Oldest first <span class="arrow" aria-hidden="true">↑</span>'
             : 'Newest first <span class="arrow" aria-hidden="true">↓</span>';
+        });
+
+        var dialog = document.getElementById("episode-modal");
+        var modalClose = document.getElementById("modal-close");
+        var modalImage = document.getElementById("modal-image");
+        var modalEp = document.getElementById("modal-ep");
+        var modalTitle = document.getElementById("modal-title");
+        var modalOriginal = document.getElementById("modal-original");
+        var modalSynopsis = document.getElementById("modal-synopsis");
+        var modalTags = document.getElementById("modal-tags");
+        var modalDate = document.getElementById("modal-date");
+        var modalDuration = document.getElementById("modal-duration");
+        var modalViews = document.getElementById("modal-views");
+        var modalLink = document.getElementById("modal-link");
+        var lastTrigger = null;
+
+        function cleanText(value) {
+          return (value || "").replace(/\s+/g, " ").trim();
+        }
+
+        function openEpisode(card, trigger) {
+          var thumbImg = card.querySelector(".thumb img");
+          var episodeBadge = card.querySelector(".ep-badge");
+          var original = card.querySelector(".card-original");
+          var synopsis = card.querySelector(".synopsis");
+          var meta = card.querySelectorAll(".card-meta span");
+          var tagItems = card.querySelectorAll(".tags li");
+          var title = cleanText(card.querySelector("h3").textContent);
+          var videoUrl = card.getAttribute("data-youtube") || "";
+
+          modalImage.src = thumbImg
+            ? thumbImg.currentSrc || thumbImg.getAttribute("src") || ""
+            : "";
+          modalImage.alt = thumbImg ? thumbImg.getAttribute("alt") || "" : "";
+          modalEp.textContent = cleanText(
+            episodeBadge ? episodeBadge.textContent : "",
+          );
+          modalEp.hidden = !modalEp.textContent;
+          modalTitle.textContent = title;
+          modalOriginal.textContent = cleanText(
+            original ? original.textContent : "",
+          );
+          modalSynopsis.textContent = cleanText(
+            synopsis ? synopsis.textContent : "",
+          );
+
+          modalTags.textContent = "";
+          tagItems.forEach(function (tag) {
+            var item = document.createElement("li");
+            item.textContent = cleanText(tag.textContent);
+            modalTags.appendChild(item);
+          });
+
+          modalDate.textContent = cleanText(meta[0] ? meta[0].textContent : "");
+          modalDuration.textContent = cleanText(
+            meta[1] ? meta[1].textContent : "",
+          );
+          modalViews.textContent = cleanText(meta[2] ? meta[2].textContent : "");
+
+          modalLink.href = videoUrl || "#";
+          modalLink.hidden = !videoUrl;
+          modalLink.setAttribute(
+            "aria-label",
+            videoUrl
+              ? "Watch " + title + " on YouTube"
+              : "Watch this episode on YouTube",
+          );
+
+          lastTrigger = trigger;
+
+          if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute("open", "");
+          }
+
+          document.body.classList.add("modal-open");
+        }
+
+        function closeEpisode() {
+          if (typeof dialog.close === "function" && dialog.open) {
+            dialog.close();
+          } else {
+            dialog.removeAttribute("open");
+          }
+
+          document.body.classList.remove("modal-open");
+          if (lastTrigger) lastTrigger.focus();
+        }
+
+        dialog.addEventListener("close", function () {
+          document.body.classList.remove("modal-open");
+          if (lastTrigger) lastTrigger.focus();
+        });
+
+        modalClose.addEventListener("click", closeEpisode);
+
+        dialog.addEventListener("click", function (event) {
+          if (event.target === dialog) closeEpisode();
+        });
+
+        cards.forEach(function (card) {
+          var thumb = card.querySelector(".thumb");
+          var titleLink = card.querySelector("h3 a");
+          var videoUrl = "";
+
+          if (thumb && thumb.getAttribute("href")) {
+            videoUrl = thumb.getAttribute("href");
+          } else if (titleLink) {
+            videoUrl = titleLink.getAttribute("href") || "";
+          }
+
+          if (thumb) card.setAttribute("data-youtube", videoUrl);
+
+          if (thumb && thumb.tagName === "A") {
+            var thumbWrap = document.createElement("div");
+            thumbWrap.className = "thumb";
+            while (thumb.firstChild) thumbWrap.appendChild(thumb.firstChild);
+            thumb.replaceWith(thumbWrap);
+          }
+
+          if (titleLink) {
+            titleLink.replaceWith(
+              document.createTextNode(cleanText(titleLink.textContent)),
+            );
+          }
+
+          var trigger = document.createElement("button");
+          trigger.type = "button";
+          trigger.className = "card-open";
+          trigger.setAttribute("aria-haspopup", "dialog");
+          trigger.setAttribute(
+            "aria-label",
+            "Open details for " +
+              cleanText(card.querySelector("h3").textContent),
+          );
+          trigger.addEventListener("click", function () {
+            openEpisode(card, trigger);
+          });
+          card.appendChild(trigger);
         });
       })();
     </script>
