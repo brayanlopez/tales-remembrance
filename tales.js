@@ -90,6 +90,12 @@
     "modal-navigation-status",
   );
   const modalImage = document.getElementById("modal-image");
+  const modalPlay = document.getElementById("modal-play");
+  const modalPlayNotice = document.getElementById("modal-play-notice");
+  const modalPreviewLink = document.getElementById("modal-preview-link");
+  const modalPlayer = document.getElementById("modal-player");
+  // YouTube needs a web referrer, which a local HTML file cannot provide.
+  const canPlayInline = /^https?:$/.test(window.location.protocol);
   const modalEp = document.getElementById("modal-ep");
   const modalTitle = document.getElementById("modal-title");
   const modalSynopsis = document.getElementById("modal-synopsis");
@@ -151,7 +157,47 @@
     container.replaceChildren(...paragraphs);
   }
 
+  function stopPlayback() {
+    modalPlayer.replaceChildren();
+    modalPlayer.hidden = true;
+    modalPlay.hidden = !canPlayInline;
+    modalPlayNotice.hidden = canPlayInline;
+  }
+
+  function playEpisode() {
+    const details = detailsByCard.get(modalSequence[activeEpisodeIndex]);
+    if (
+      !details ||
+      !canPlayInline ||
+      !dialog.open ||
+      dialog.classList.contains("is-closing") ||
+      !modalPlayer.hidden
+    )
+      return;
+
+    const url = new URL(
+      `https://www.youtube-nocookie.com/embed/${details.episode.videoId}`,
+    );
+    url.searchParams.set("autoplay", "1");
+    url.searchParams.set("playsinline", "1");
+    const frame = document.createElement("iframe");
+    frame.title = `YouTube player for ${details.display.title}`;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    frame.src = url.href;
+
+    modalPlayer.hidden = false;
+    modalPlayer.append(frame);
+    modalContent.focus({ preventScroll: true });
+    modalImage.hidden = true;
+    modalPlay.hidden = true;
+  }
+
   function renderEpisode({ episode, display }) {
+    stopPlayback();
+    if (!canPlayInline) {
+      modalPreviewLink.hash = `episode=${episode.videoId}`;
+    }
     modalImage.hidden = false;
     modalImage.src = display.thumbnailSrc;
     hideFailedThumbnail(modalImage);
@@ -279,6 +325,8 @@
   bindDialogDismissal(dialog, modalClose, () =>
     scriptDialog.open ? null : lastTrigger,
   );
+  dialog.addEventListener("close", stopPlayback);
+  modalPlay.addEventListener("click", playEpisode);
   bindDialogDismissal(scriptDialog, scriptBack, () =>
     dialog.open ? scriptButton : lastTrigger,
   );
@@ -325,5 +373,17 @@
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.addEventListener("click", () => openEpisode(card, trigger));
     link.replaceWith(trigger);
+  }
+
+  const linkedVideoId = new URLSearchParams(window.location.hash.slice(1)).get(
+    "episode",
+  );
+  const linkedCard = [...detailsByCard.keys()].find(
+    (card) => card.dataset.videoId === linkedVideoId,
+  );
+  if (linkedCard) {
+    const trigger = linkedCard.querySelector(".card-title");
+    trigger.focus();
+    openEpisode(linkedCard, trigger);
   }
 })();

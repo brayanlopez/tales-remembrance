@@ -725,6 +725,20 @@
         >
           <div class="modal-media thumbnail">
             <img id="modal-image" alt="" width="1080" height="1350" />
+            <button class="modal-play" type="button" id="modal-play">
+              <span aria-hidden="true">▶</span> Play episode
+            </button>
+            <p class="modal-play-notice" id="modal-play-notice" hidden>
+              <a
+                id="modal-preview-link"
+                href="http://127.0.0.1:51729/tales.html"
+                target="_blank"
+                rel="noopener"
+                >Open the web preview</a
+              >
+              to play this episode.
+            </p>
+            <div class="modal-player" id="modal-player" hidden></div>
           </div>
           <div class="modal-body">
             <p class="modal-episode" id="modal-ep"></p>
@@ -738,7 +752,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span aria-hidden="true">▶</span> Watch on YouTube
+                Watch on YouTube <span aria-hidden="true">↗</span>
               </a>
               <button
                 class="modal-script-button"
