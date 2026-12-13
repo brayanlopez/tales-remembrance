@@ -1,8 +1,9 @@
-name: Deploy to GitHub Pages
+name: Deploy Vanilla Website to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -11,30 +12,37 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Keep your existing build steps here.
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+          cp -r index.html tales-episodes.js _site/
+
+          # Copy other website assets if they exist
+          [ ! -d assets ] || cp -r assets _site/
+          [ ! -d css ] || cp -r css _site/
+          [ ! -d js ] || cp -r js _site/
+          [ ! -d images ] || cp -r images _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: _site
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
