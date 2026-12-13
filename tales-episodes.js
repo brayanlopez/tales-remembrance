@@ -1,4 +1,6 @@
 // Add the original Spanish text to script.es and its English translation to script.en.
+// Use an empty string for an unavailable script.
+// Run node experiments/build-tales.cjs after editing.
 const talesEpisodes = [
   {
     videoId: "vbyNLFLdoAY",
@@ -9,7 +11,6 @@ const talesEpisodes = [
       "Animated thumbnail for the episode about printing Yu-Gi-Oh! cards",
     publishedOn: "2026-01-27",
     durationSeconds: 50,
-    views: 220,
     tags: ["Yu-Gi-Oh!", "Trading cards", "Homemade cards"],
     script: { es: "", en: "" },
   },
@@ -22,7 +23,6 @@ const talesEpisodes = [
     imageAlt: "Animated thumbnail for the episode about being accused of theft",
     publishedOn: "2026-01-20",
     durationSeconds: 57,
-    views: 576,
     tags: ["School", "Missing phone", "False accusation", "School trip"],
     script: {
       es: `Cuando yo estaba en el colegio, por ahí en quinto o sexto, yo era bien chiquito y algo pendejo, como todos los niños. Un día la profesora nos dejó solos, así que varios estudiantes se empezaron a salir por una ventana para ir a un patio - parqueadero que quedaba al lado del salón. Al comienzo yo estaba en mi puesto, quieto, juicioso; pero me ganaron las ganas de salir a molestar con los demás; así que me salí. Al rato la profesora regresa y dice "se robaron un celular y la culpa es de los que se salieron. Se van a coordinación".
@@ -39,7 +39,6 @@ Por la tarde, mientras todos iban saliendo, yo estaba en coordinación y el coor
     imageAlt: "Animated thumbnail for the episode about a stolen Batman toy",
     publishedOn: "2025-03-04",
     durationSeconds: 57,
-    views: 52,
     tags: ["Childhood", "Batman", "Rural life", "Lost toys"],
     script: {
       es: `Cuando yo era chiquito viví un tiempo en una vereda, para el que no conozca el término, es una zona rural muy dispersa que por lo general están sin pavimentar; uno ve una casa cada 20 metros. En frente de mi casa había una calle, y para esa época estaban instalando unos tubos que dejaron en frente de mi casa. Un día yo salí y me puse a jugar con mis juguetes ahí. En ese momento yo tenía un juguete de Batman que era mi favorito, después de jugar un rato, mi mamá me llama para ir a almorzar. A mi daba pereza entrar de nuevo todos mis juguetes, así que los deje escondidos entre dos tubos. Cuando yo regreso de almorzar, veo que mis juguetes ya no están, estuve toda la tarde buscando y al final me puse a llorar porque se habían robado a Batman.
@@ -56,7 +55,6 @@ Yo siempre sospeche de mi vecino porque él estaba celoso de mi Batman. Él no p
     imageAlt: "Animated thumbnail for the superhero parody episode Sapoman",
     publishedOn: "2025-01-13",
     durationSeconds: 60,
-    views: 515,
     tags: ["Lucid dreams", "Superman", "Inception", "Comedy"],
     script: {
       es: `El otro día tuve un sueño muy raro. Yo estaba en el colegio vestido de superman. Estuve en clases y demás cosas, todo normal. Pero cuando salgo del colegio me doy cuenta de que estoy durmiendo, es como un sueño lucido. Algo así como en la película inception (pequeña pausa dramática) Ole, se imaginan un inception con Dinosaurios, algo así como Dinoception, dirigída por Dinopher Dinolan (pequeña risa y pitido).
@@ -74,7 +72,6 @@ Después de darme cuenta de que estoy soñando, decido que voy a tener poderes, 
       "Animated thumbnail for the episode about a dinosaur chasing the narrator",
     publishedOn: "2025-01-09",
     durationSeconds: 47,
-    views: 533,
     tags: ["Dreams", "Dinosaurs", "Attack on Titan", "Godzilla"],
     script: {
       es: `Hace unos años tuve un sueño muy raro; yo estaba en medio de una ciudad abandonada y a lo lejos veo un dinosaurio gigante que viene corriendo hacia mí porque me quería comer. Esto es algo irónico porque en estos videos mi personaje es un dinosaurio, sería algo así como dinocanibalismo. Es como Attack On Titan, pero con dinosaurios; Attack On Dinosaur. En mi sueño yo comienzo a correr mientras el dinosaurio se acercaba más y más, y justo cuando está al lado mío veo a un dinosaurio de cientos de metros de altura. Como un Godzilla, pero dinosaurio, aunque Godzilla técnicamente es un dinosaurio. El dinosaurio pasa encima mío, me ignora (como si yo fuese una hormiga) y se va corriendo hacia el horizonte en un atardecer.
@@ -91,7 +88,6 @@ Después de darme cuenta de que estoy soñando, decido que voy a tener poderes, 
     imageAlt: "Animated thumbnail for the episode about buying sulfur",
     publishedOn: "2024-10-11",
     durationSeconds: 57,
-    views: 34,
     tags: ["Supermarket", "Errands", "Word mix-ups", "Vinegar"],
     script: {
       es: `La otra vez me fui al supermercado a hacer un mandado. Yo llegué y le dije a la persona
@@ -118,7 +114,6 @@ Bueno, yo me voy solo.`,
       "Animated thumbnail for the episode about a Naruto reference in a performing arts workshop",
     publishedOn: "2024-08-16",
     durationSeconds: 46,
-    views: 25,
     tags: ["Performing arts", "Naruto", "Memes", "Comedy"],
     script: {
       es: `Cualquier persona que alguna vez haya visto Naruto conoce este meme (insertar meme te falta odio). E incluso si no lo ha visto; es un meme muy famoso. Si una persona te dice, eres débil, tú le contestas, te falta odio.
@@ -138,7 +133,6 @@ Yo apenado no dije nada, solo pude pensar “profe, tú no has visto Naruto, te 
       "Animated thumbnail for the episode about being alone during an exam",
     publishedOn: "2024-08-01",
     durationSeconds: 47,
-    views: 38,
     tags: ["University", "Exams", "Programming", "Friendship"],
     script: {
       es: `Cuando yo iba en sexto semestre de la universidad estaba viendo una materia llamada “modelos de programación”. Es una materia donde uno aprende a hacer diagramas para el desarrollo de software y al comienzo es complicado porque son muchas cosas abstractas. Un día estaba en parcial con un amigo, era un examen bien difícil; a mitad de parcial mi amigo me mira y me dice “No parce, no sé, no sé, perdón”. Se levantó y se fue. Me dejó botado a medio parcial. El profesor se me acerca y me pregunta
@@ -160,7 +154,6 @@ Yo volteo a mirar el parcial y dije: no sé. Al final con mucha suerte me saqué
     imageAlt: "Animated thumbnail for the episode at the Bogotá book fair",
     publishedOn: "2024-07-25",
     durationSeconds: 49,
-    views: 146,
     tags: ["Book fair", "Colored pencils", "Shopping", "Mix-ups"],
     script: {
       es: `Este año fui a la feria del libro porque me invitaron con boleta gratis y todo. Mientras estaba allá mi hermana me escribe, que si le puedo comprar unos colores. Ella los había visto el día anterior, pero no los alcanzo a comprar. Me dice que los venden en una tienda rosada, que es la tienda más grande que hay allá. Yo vi una tienda que ocupaba casi un pabellón y dije, acá debe ser, que mas grande que esto. Entre y le pregunté a una vendedora si me podía mostrar los colores, ella se quedó mirándome como pérdida, como pensando "estamos en la feria del libro, no de los colores" y me dijo "acá no vendemos eso". Al final encontré los colores, en otra tienda rosada que era el doble de grande.`,
@@ -176,7 +169,6 @@ Yo volteo a mirar el parcial y dije: no sé. Al final con mucha suerte me saqué
     imageAlt: "Animated thumbnail for the parody interview with DrossRotzank",
     publishedOn: "2024-07-17",
     durationSeconds: 50,
-    views: 304,
     tags: ["School radio", "DrossRotzank", "Horror", "Editing"],
     script: {
       es: `Cuando yo estaba en el colegio nos dejaron de tarea hacer un programa de radio pregrabado con temática de terror, para que el colegio lo reprodujera en octubre. Básicamente teníamos que hacer un podcast, antes de que estuvieran de moda. Con un amigo no sabíamos qué hacer y después de mucho pensarlo, decidimos entrevistar un YouTuber famoso; entrevistamos a Dross Rotzank (para quienes no sepan es un YouTuber que hace videos de terror y en su momento era uno de los más famosos en Latinoamérica). Evidentemente yo no conozco a Dross, entonces no teníamos forma de entrevistarlo. Así que decidimos descargar uno de sus videos en YouTube y editarlo para hacer creer que lo estábamos entrevistando en vivo y en directo.
@@ -194,7 +186,6 @@ Si, en el colegio no éramos los más avispados. En estos momentos es posible qu
       "Animated thumbnail for the episode about insulting the whole school",
     publishedOn: "2024-07-12",
     durationSeconds: 59,
-    views: 663,
     tags: ["School radio", "Live broadcast", "Women’s Day", "Comedy"],
     script: {
       es: `Cuando yo estaba en el colegio debía ver una clase de “Medios Multimediales”; básicamente nos enseñaban cosas básicas de cine, radio, tv. Como actividad debíamos hacer una transmisión de radio en vivo en la emisora del colegio. Con un compañero escogimos hacerla sobre evolución musical, a mitad de la emisión pusimos una canción donde renegaban de Dios. En eso llega la profesora de religión diciendo que quitáramos eso, que si estábamos locos; de forma muy asertiva le dijimos “Profe esta no es su clase y si nos disculpa estamos ocupados”, para posteriormente cerrarle la puerta en la cara. Llegando al final de la emisión, yo me acorde que en esa semana era el día de la mujer, así que prendí el micrófono y dije “Muchas gracias a todos nuestros radioescuchas, y les queremos desear un feliz día de la mujer”; a lo que mi compañero me dice “el día de la mujer fue anteayer”. Yo procedo a prender el micrófono y decir “Feliz día, retrasado”.
@@ -212,7 +203,6 @@ Nunca me volvieron a dejar presentarme en esa emisora.`,
       "Animated thumbnail for the Dragon Ball episode where the narrator is Goku",
     publishedOn: "2024-06-21",
     durationSeconds: 60,
-    views: 1952,
     tags: ["Dragon Ball Z", "Goku", "Childhood", "Homemade costumes"],
     script: {
       es: `Cuando yo era muy chiquito mi serie favorita era Dragon Ball Z, bueno lo sigue siendo; pero cuando yo era chiquito estaba obsesionado. Quien no, si todos en el barrio siempre nos reuníamos para verla y luego nos poníamos a jugar Dragon Ball, salíamos a la calle a gritar y ganaba el que gritaba más fuerte. Mi yo chiquito tenía un lado otaku, entonces no solo me bastaba con salir a gritar a la calle, sino que también quería tener un traje de Goku, pero como era pobre no podía comprarlo. Entonces tome un rollo de cinta me la peque a las muñecas y para darle color la pinte con corrector. Esa tarde fui la sensación porque tenía las manillas Goku. Por la noche cuando mi mamá llego a casa, yo le mostré todo emocionado mis manillas, pero ella se enojó porque malgasté los útiles escolares de mi hermana. Desde entonces no me dejaron ver Dragon Ball porque decían que era del diablo.`,
@@ -228,7 +218,6 @@ Nunca me volvieron a dejar presentarme en esa emisora.`,
     imageAlt: "Animated thumbnail for the episode about an AI photo makeover",
     publishedOn: "2024-06-17",
     durationSeconds: 46,
-    views: 67,
     tags: ["AI images", "3D animation", "Photo editing", "Comedy"],
     script: {
       es: `El otro día le estaba mostrando a una compañera como poder transformar el estilo de las imágenes usando IA. En eso ella me dice que pruebe a convertir una imagen en animación 3D. Yo subí una foto donde estaba recostado en un poste de un parque; y la IA automáticamente me convirtió en una chica. Mi amiga super madura me comenzó a decir que me veía hermosa, muy guapa.
@@ -245,7 +234,6 @@ Así que ahora parece que soy una pelirroja con un ojo bizco.`,
     imageAlt: "Animated thumbnail for the episode about taking toilet paper",
     publishedOn: "2024-06-13",
     durationSeconds: 60,
-    views: 708,
     tags: ["University", "Bathroom", "Common cold", "Comedy"],
     script: {
       es: `El otro día llegué a la universidad directo al baño porque tenía mucha gripa. Salí de la casa de afán y no llevaba papel, cuando uno tiene gripa eso es lo peor, porque uno está lleno de mocos y no tiene con que limpiarse. Así que llegué al baño cogí un poquito de papel, pero en eso me quede pensando “voy a necesitar más papel durante el día, esta gripa está muy dura”. Así que me puse a tomar todo el papel que podía, en eso entra un estudiante y se me queda mirando; nadie dice nada. Yo estaba asustado porque la semana anterior se habían robado el jabón de ese baño, tenía miedo de que entrará el mismo celador y pensará que fui yo.
@@ -263,7 +251,6 @@ Desde entonces tengo miedo, que el celador me vea y diga “ahí va el que se ro
     imageAlt: "Animated thumbnail for the mystery of the stolen soap dish",
     publishedOn: "2024-06-05",
     durationSeconds: 44,
-    views: 54,
     tags: ["University", "Bathroom", "Security guard", "Missing soap"],
     script: {
       es: `Cuando yo estaba en primer semestre de la Universidad, un día fui al baño, casual. Cuando acabo mis cosas, salgo veo al celador, me mira y me dice “chino, ¿no vio el tarro de jabón cuando entro al baño?
@@ -284,7 +271,6 @@ El man sale, se va al otro baño y grita acá tampoco hay jabón. Luego prende s
       "Animated thumbnail for the episode about the Duolingo greeting mix-up",
     publishedOn: "2024-05-19",
     durationSeconds: 32,
-    views: 100,
     tags: ["Duolingo", "Learning English", "Friendship", "Mix-ups"],
     script: {
       es: `La otra vez yo estaba muy concentrado estudiando ingles en Duolingo (y este video no está siendo patrocinado por Duolingo, aunque deberían). En eso llega un amigo, me saluda. A lo que yo le conteste
@@ -304,7 +290,6 @@ Mi amigo se quedó mirándome un poco sorprendido, se sentó y luego me dijo:
       "Animated thumbnail for the episode about a crush and an awkward comment",
     publishedOn: "2024-05-02",
     durationSeconds: 39,
-    views: 213,
     tags: ["School", "Crush", "Friendship", "Awkward moments"],
     script: {
       es: `Cuando yo estaba en el colegio tenia una amiga que me gustaba, cada cierto tiempo yo iba a su casa, principalmente porque me había hecho amigo de su hermano. Un día nos terminamos quedando solos en la sala de su casa y ella me contó que su mamá era muy estricta
@@ -325,7 +310,6 @@ Mi amigo se quedó mirándome un poco sorprendido, se sentó y luego me dijo:
       "Animated thumbnail for the episode about the chicha and Chibcha mix-up",
     publishedOn: "2024-04-06",
     durationSeconds: 60,
-    views: 65,
     tags: ["Teaching", "Colombia", "Chicha", "Word mix-ups"],
     script: {
       es: `Acá en Colombia hay una bebida alcohólica a base de maíz llamada chicha y es curioso porque también hay un pueblo indígena llamado los muiscas o chibchas con B.
@@ -341,3 +325,49 @@ Todos se empezaron a reír, después se la pasaron diciendo profe chibcha.`,
     },
   },
 ];
+
+function isValidTalesEpisode(episode) {
+  if (!episode || typeof episode !== "object") return false;
+
+  const {
+    videoId,
+    title,
+    originalTitle,
+    synopsis,
+    imageAlt,
+    publishedOn,
+    durationSeconds,
+    tags,
+    script,
+  } = episode;
+  const isText = (value) =>
+    typeof value === "string" && value.trim().length > 0;
+
+  if (
+    typeof videoId !== "string" ||
+    !/^[A-Za-z0-9_-]{11}$/.test(videoId) ||
+    !isText(title) ||
+    !isText(originalTitle) ||
+    !isText(synopsis) ||
+    !isText(imageAlt) ||
+    typeof publishedOn !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(publishedOn) ||
+    !Number.isSafeInteger(durationSeconds) ||
+    durationSeconds <= 0 ||
+    !Array.isArray(tags) ||
+    !tags.every(isText) ||
+    typeof script?.es !== "string" ||
+    typeof script?.en !== "string"
+  )
+    return false;
+
+  const date = new Date(publishedOn);
+  return (
+    Number.isFinite(date.getTime()) &&
+    date.toISOString().slice(0, 10) === publishedOn
+  );
+}
+
+if (typeof module === "object" && module.exports) {
+  module.exports = { talesEpisodes, isValidTalesEpisode };
+}
