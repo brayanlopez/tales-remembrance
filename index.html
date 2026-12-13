@@ -1,0 +1,2578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tales of Remembrance (Relatos del recuerdo): an animated short-story project about childhood memories, presented in English with episode summaries and details."
+    />
+    <title>Tales of Remembrance — An Animated Story Project</title>
+    <style>
+      :root {
+        --bg: #0c0e11;
+        --bg-soft: #12151a;
+        --card: #171b21;
+        --card-hover: #1d222a;
+        --line: #2a3038;
+        --ink: #ece8df;
+        --muted: #9ba4af;
+        --faint: #6f7883;
+        --amber: #e7b35e;
+        --amber-soft: rgba(231, 179, 94, 0.14);
+        --teal: #63d2c4;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        --radius: 18px;
+        --display:
+          "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+          Georgia, serif;
+        --sans:
+          system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            1100px 600px at 12% -10%,
+            rgba(231, 179, 94, 0.08),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 90% 0%,
+            rgba(99, 210, 196, 0.06),
+            transparent 55%
+          ),
+          var(--bg);
+        font-family: var(--sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: var(--amber);
+        color: #1a1206;
+        font-weight: 700;
+        text-decoration: none;
+        transition: top 0.2s ease;
+      }
+
+      .skip-link:focus {
+        top: 16px;
+      }
+
+      .wrap {
+        width: min(1180px, 100%);
+        margin-inline: auto;
+        padding-inline: clamp(20px, 5vw, 48px);
+      }
+
+      /* ---------- Hero ---------- */
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(64px, 10vw, 120px) 0 clamp(48px, 7vw, 84px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.06) 1px,
+          transparent 1px
+        );
+        background-size: 3px 3px;
+        opacity: 0.35;
+        mix-blend-mode: soft-light;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -1px;
+        width: min(1180px, 90%);
+        height: 1px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--amber),
+          transparent
+        );
+        opacity: 0.55;
+      }
+
+      .hero .wrap {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        padding: 7px 14px;
+        border: 1px solid rgba(231, 179, 94, 0.35);
+        border-radius: 999px;
+        background: var(--amber-soft);
+        color: var(--amber);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--amber);
+        box-shadow: 0 0 12px var(--amber);
+      }
+
+      h1 {
+        max-width: 15ch;
+        margin: 0;
+        font-family: var(--display);
+        font-size: clamp(2.9rem, 8vw, 6rem);
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+
+      .original-title {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-family: var(--display);
+        font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+        font-style: italic;
+        letter-spacing: 0.02em;
+      }
+
+      .lede {
+        max-width: 62ch;
+        margin: 26px 0 0;
+        color: #c8cdd4;
+        font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 22px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: 0.94rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button--primary {
+        background: var(--amber);
+        color: #1c1305;
+      }
+
+      .button--primary:hover {
+        background: #f2c372;
+      }
+
+      .button--ghost {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--ink);
+      }
+
+      .button--ghost:hover {
+        border-color: var(--amber);
+        background: var(--amber-soft);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin: clamp(42px, 6vw, 64px) 0 0;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--line);
+      }
+
+      .stats div {
+        padding: 20px 18px;
+        background: var(--bg-soft);
+      }
+
+      .stats dt {
+        color: var(--faint);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .stats dd {
+        margin: 6px 0 0;
+        font-family: var(--display);
+        font-size: clamp(1.5rem, 3vw, 2.1rem);
+        line-height: 1.1;
+      }
+
+      /* ---------- Sections ---------- */
+
+      main {
+        display: block;
+      }
+
+      section {
+        padding-block: clamp(48px, 7vw, 82px);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 22px;
+        margin-bottom: 32px;
+      }
+
+      .section-kicker {
+        margin: 0 0 10px;
+        color: var(--amber);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+      }
+
+      .section-note {
+        max-width: 54ch;
+        margin: 14px 0 0;
+        color: var(--muted);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: clamp(28px, 5vw, 64px);
+        align-items: start;
+      }
+
+      .about-grid p {
+        margin: 0 0 1.1em;
+        color: #c8cdd4;
+      }
+
+      .about-grid p:last-child {
+        margin-bottom: 0;
+      }
+
+      .note-card {
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--teal);
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(99, 210, 196, 0.06),
+          transparent
+        );
+      }
+
+      .note-card h3 {
+        margin: 0 0 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+
+      .note-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* ---------- Filters ---------- */
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter {
+        padding: 9px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.18s ease,
+          color 0.18s ease,
+          border-color 0.18s ease;
+      }
+
+      .filter:hover {
+        border-color: var(--amber);
+        color: var(--ink);
+      }
+
+      .filter[aria-pressed="true"] {
+        border-color: var(--amber);
+        background: var(--amber);
+        color: #1c1305;
+      }
+
+      /* ---------- Episode grid ---------- */
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+        transition:
+          transform 0.22s ease,
+          border-color 0.22s ease,
+          background 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+
+      .card[hidden] {
+        display: none;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(231, 179, 94, 0.45);
+        background: var(--card-hover);
+        box-shadow: var(--shadow);
+      }
+
+      .thumb {
+        position: relative;
+        display: block;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: #0a0c0f;
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition:
+          transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+          filter 0.3s ease;
+        filter: saturate(0.9) contrast(1.02);
+      }
+
+      .card:hover .thumb img {
+        transform: scale(1.055);
+        filter: saturate(1.05) contrast(1.04);
+      }
+
+      .thumb::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.05) 40%,
+          rgba(8, 9, 11, 0.72)
+        );
+        pointer-events: none;
+      }
+
+      .ep-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        background: rgba(8, 9, 11, 0.72);
+        color: #f4efe5;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        backdrop-filter: blur(6px);
+      }
+
+      .play-badge {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(231, 179, 94, 0.92);
+        color: #1c1305;
+        font-size: 0.9rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        transition: transform 0.2s ease;
+      }
+
+      .card:hover .play-badge {
+        transform: scale(1.08);
+      }
+
+      .card-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 18px 18px 16px;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: 1.22rem;
+        font-weight: 600;
+        line-height: 1.22;
+        letter-spacing: -0.01em;
+      }
+
+      .card h3 a {
+        text-decoration: none;
+        background-image: linear-gradient(var(--amber), var(--amber));
+        background-size: 0% 1px;
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        transition: background-size 0.25s ease;
+      }
+
+      .card h3 a:hover,
+      .card h3 a:focus-visible {
+        background-size: 100% 1px;
+      }
+
+      .card-original {
+        margin: 7px 0 0;
+        color: var(--faint);
+        font-family: var(--display);
+        font-size: 0.9rem;
+        font-style: italic;
+        line-height: 1.35;
+      }
+
+      .synopsis {
+        margin: 12px 0 0;
+        color: #b9c0c8;
+        font-size: 0.91rem;
+        line-height: 1.55;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tags li {
+        padding: 4px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.025);
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin-top: auto;
+        padding-top: 16px;
+        color: var(--faint);
+        font-size: 0.76rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .card-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .card-meta span::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--amber);
+        opacity: 0.7;
+      }
+
+      .empty {
+        margin: 30px 0 0;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* ---------- Footer ---------- */
+
+      footer {
+        padding: 34px 0 42px;
+        border-top: 1px solid var(--line);
+        background: var(--bg);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--faint);
+        font-size: 0.82rem;
+      }
+
+      .footer-inner p {
+        margin: 0;
+      }
+
+      .footer-inner a {
+        color: var(--muted);
+        text-decoration-color: rgba(231, 179, 94, 0.45);
+        text-underline-offset: 3px;
+      }
+
+      .footer-inner a:hover {
+        color: var(--amber);
+      }
+
+      @media (max-width: 860px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+
+        .card:hover,
+        .card:hover .thumb img,
+        .card:hover .play-badge,
+        .button:hover {
+          transform: none;
+        }
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 3px;
+      }
+      /* ==========================================================================
+         Image-palette theme
+         Colors sampled from the episode thumbnails: turquoise, brick red,
+         mustard, sage, clay and warm paper tones.
+         ========================================================================== */
+
+      :root {
+        color-scheme: light;
+        --paper: #f7f0e1;
+        --paper-2: #efe4cf;
+        --mint: #e6f2e9;
+        --peach: #f8e8dc;
+        --white: #fffdf7;
+        --ink: #33262a;
+        --ink-soft: #5b4b48;
+        --muted: #7d6b64;
+        --line: #33262a;
+        --teal: #2fbfa9;
+        --teal-deep: #1f8f7e;
+        --brick: #a84e53;
+        --mustard: #e6c22f;
+        --sage: #7f9e8c;
+        --clay: #c07a5e;
+        --paper-shadow: rgba(51, 38, 42, 0.2);
+        --sans:
+          "Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, -apple-system,
+          sans-serif;
+        --display:
+          "Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, -apple-system,
+          sans-serif;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+
+      .skip-link {
+        background: var(--mustard);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .hero {
+        background: var(--mint);
+        border-bottom: 3px solid var(--ink);
+        padding: clamp(48px, 7vw, 88px) 0 clamp(38px, 6vw, 60px);
+      }
+
+      .hero::before,
+      .hero::after {
+        display: none;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: clamp(28px, 5vw, 56px);
+        align-items: center;
+      }
+
+      .eyebrow {
+        margin-bottom: 20px;
+        padding: 7px 13px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: var(--mustard);
+        color: var(--ink);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .eyebrow::before {
+        display: none;
+      }
+
+      h1 {
+        max-width: 14ch;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: clamp(2.7rem, 7.2vw, 5.3rem);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.045em;
+      }
+
+      .mark {
+        background: var(--mustard);
+        padding: 0 0.05em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+
+      .original-title {
+        margin-top: 12px;
+        color: var(--brick);
+        font-family: var(--sans);
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        font-style: normal;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+
+      .lede {
+        max-width: 54ch;
+        margin-top: 22px;
+        color: var(--ink-soft);
+        font-size: clamp(1rem, 1.5vw, 1.15rem);
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+      }
+
+      .button {
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        font-weight: 800;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .button:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      .button--primary {
+        background: var(--teal);
+        color: var(--ink);
+      }
+
+      .button--primary:hover {
+        background: var(--teal);
+      }
+
+      .button--ghost {
+        border-color: var(--ink);
+        background: var(--white);
+        color: var(--ink);
+      }
+
+      .button--ghost:hover {
+        border-color: var(--ink);
+        background: var(--white);
+      }
+
+      .hero-collage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 310px;
+      }
+
+      .polaroid {
+        width: 36%;
+        margin: 0;
+        padding: 6px;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        background: var(--white);
+      }
+
+      .polaroid img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        border-radius: 6px;
+        object-fit: cover;
+      }
+
+      .polaroid:nth-child(1) {
+        transform: rotate(-6deg) translateY(16px);
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+
+      .polaroid:nth-child(2) {
+        z-index: 2;
+        margin-inline: -5%;
+        transform: rotate(4deg) translateY(-14px);
+        box-shadow: 6px 6px 0 var(--mustard);
+      }
+
+      .polaroid:nth-child(3) {
+        transform: rotate(-3deg) translateY(22px);
+        box-shadow: 6px 6px 0 var(--brick);
+      }
+
+      .stats {
+        gap: 12px;
+        margin-top: clamp(34px, 5vw, 52px);
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .stats div {
+        padding: 16px 18px;
+        border: 2px solid var(--ink);
+        border-radius: 12px;
+        background: var(--white);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .stats div:nth-child(1) {
+        background: var(--teal);
+      }
+
+      .stats div:nth-child(2) {
+        background: var(--mustard);
+      }
+
+      .stats div:nth-child(3) {
+        background: var(--sage);
+      }
+
+      .stats div:nth-child(4) {
+        background: var(--clay);
+      }
+
+      .stats dt {
+        color: var(--ink);
+        opacity: 0.72;
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .stats dd {
+        margin-top: 4px;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .stats div:nth-child(4) dd {
+        font-size: 0.98rem;
+      }
+
+      main > section {
+        background: var(--paper);
+      }
+
+      section[aria-labelledby="about-title"] {
+        background: var(--paper);
+      }
+
+      #episodes {
+        border-block: 3px solid var(--ink);
+        background: var(--peach);
+      }
+
+      .section-kicker {
+        color: var(--brick);
+        font-weight: 800;
+        letter-spacing: 0.16em;
+      }
+
+      h2 {
+        color: var(--ink);
+        font-family: var(--sans);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .section-note {
+        color: var(--ink-soft);
+      }
+
+      .about-grid p {
+        color: var(--ink-soft);
+      }
+
+      .note-card {
+        padding: 24px;
+        border: 2px solid var(--ink);
+        border-left: 2px solid var(--ink);
+        border-radius: 12px;
+        background: var(--mint);
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+
+      .note-card h3 {
+        color: var(--teal-deep);
+        font-weight: 800;
+      }
+
+      .note-card p {
+        color: var(--ink-soft);
+      }
+
+      .filter {
+        padding: 9px 15px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--ink);
+        font-weight: 700;
+        box-shadow: 3px 3px 0 var(--paper-shadow);
+      }
+
+      .filter:hover {
+        border-color: var(--ink);
+        background: var(--mint);
+        color: var(--ink);
+        box-shadow: 4px 4px 0 var(--paper-shadow);
+      }
+
+      .filter[aria-pressed="true"] {
+        border-color: var(--ink);
+        background: var(--mustard);
+        color: var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .sort-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--paper-shadow);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .sort-button:hover {
+        background: var(--mint);
+        box-shadow: 4px 4px 0 var(--paper-shadow);
+      }
+
+      .sort-button[aria-pressed="true"] {
+        background: var(--teal);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .sort-button .arrow {
+        font-size: 0.95em;
+        line-height: 1;
+      }
+
+      .grid {
+        gap: 28px;
+      }
+
+      .card {
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        background: var(--white);
+        box-shadow: 6px 6px 0 var(--accent, var(--teal));
+      }
+
+      .card[hidden] {
+        display: none;
+      }
+
+      .card:hover {
+        transform: translate(-3px, -3px);
+        border-color: var(--ink);
+        background: var(--white);
+        box-shadow: 10px 10px 0 var(--accent, var(--teal));
+      }
+
+      .thumb {
+        border-bottom: 2px solid var(--ink);
+        background: var(--paper-2);
+      }
+
+      .thumb::after {
+        display: none;
+      }
+
+      .thumb img {
+        filter: none;
+      }
+
+      .card:hover .thumb img {
+        filter: none;
+        transform: scale(1.03);
+      }
+
+      .ep-badge {
+        top: 10px;
+        left: 10px;
+        padding: 5px 9px;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        background: var(--white);
+        color: var(--ink);
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .play-badge {
+        right: 12px;
+        bottom: 12px;
+        width: 40px;
+        height: 40px;
+        border: 2px solid var(--ink);
+        background: var(--mustard);
+        color: var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .card:hover .play-badge {
+        transform: scale(1.06) rotate(-4deg);
+      }
+
+      .card-body {
+        padding: 16px 16px 14px;
+      }
+
+      .card h3 {
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 1.12rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+      }
+
+      .card h3 a {
+        background-image: none;
+        text-decoration: none;
+      }
+
+      .card h3 a:hover,
+      .card h3 a:focus-visible {
+        background-size: 0 0;
+        text-decoration: underline;
+        text-decoration-color: var(--accent, var(--teal));
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+
+      .card-original {
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-style: normal;
+        font-weight: 600;
+      }
+
+      .synopsis {
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+
+      .tags li {
+        padding: 4px 8px;
+        border: 1.5px solid var(--accent, var(--teal));
+        border-radius: 5px;
+        background: var(--paper);
+        color: var(--ink-soft);
+        font-weight: 700;
+      }
+
+      .card-meta {
+        color: var(--muted);
+      }
+
+      .card-meta span::before {
+        width: 6px;
+        height: 6px;
+        background: var(--accent, var(--teal));
+        opacity: 1;
+      }
+
+      .empty {
+        color: var(--ink-soft);
+      }
+
+      /* Accent colors sampled from each episode thumbnail. */
+      .card:nth-child(1) {
+        --accent: #33c7b4;
+      }
+
+      .card:nth-child(2) {
+        --accent: #b25a5f;
+      }
+
+      .card:nth-child(3) {
+        --accent: #5db4a3;
+      }
+
+      .card:nth-child(4) {
+        --accent: #2dc6b4;
+      }
+
+      .card:nth-child(5) {
+        --accent: #78bfa7;
+      }
+
+      .card:nth-child(6) {
+        --accent: #35c9a5;
+      }
+
+      .card:nth-child(7) {
+        --accent: #8f4a50;
+      }
+
+      .card:nth-child(8) {
+        --accent: #56c2b4;
+      }
+
+      .card:nth-child(9) {
+        --accent: #d9b81f;
+      }
+
+      .card:nth-child(10) {
+        --accent: #42bcab;
+      }
+
+      .card:nth-child(11) {
+        --accent: #a4464a;
+      }
+
+      .card:nth-child(12) {
+        --accent: #5b7484;
+      }
+
+      .card:nth-child(13) {
+        --accent: #33c6b3;
+      }
+
+      .card:nth-child(14) {
+        --accent: #8a6f4a;
+      }
+
+      .card:nth-child(15) {
+        --accent: #8f4a50;
+      }
+
+      .card:nth-child(16) {
+        --accent: #40c9b4;
+      }
+
+      .card:nth-child(17) {
+        --accent: #5cbb98;
+      }
+
+      .card:nth-child(18) {
+        --accent: #33c6b3;
+      }
+
+      footer {
+        padding: 28px 0 36px;
+        border-top: 3px solid var(--ink);
+        background: var(--paper-2);
+      }
+
+      .footer-inner {
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+
+      .footer-inner a {
+        color: var(--ink);
+        text-decoration-color: var(--teal-deep);
+      }
+
+      .footer-inner a:hover {
+        color: var(--brick);
+      }
+
+      .footer-text {
+        max-width: 72ch;
+      }
+
+      .footer-text p + p {
+        margin-top: 4px;
+      }
+
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .socials-label {
+        margin-right: 2px;
+        color: var(--muted);
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .footer-inner .socials a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        background: var(--white);
+        color: var(--ink);
+        text-decoration: none;
+        box-shadow: 3px 3px 0 var(--ink);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .footer-inner .socials a:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+
+      .footer-inner .socials a.social--yt {
+        background: var(--brick);
+        color: var(--white);
+      }
+
+      .footer-inner .socials a.social--ig {
+        background: var(--clay);
+        color: var(--ink);
+      }
+
+      .footer-inner .socials a.social--tt {
+        background: var(--teal);
+        color: var(--ink);
+      }
+
+      .socials svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--brick);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-collage {
+          min-height: 220px;
+          max-width: 500px;
+          margin: 6px auto 0;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .stats div:nth-child(4) {
+          grid-column: 1 / -1;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-collage {
+          min-height: 180px;
+        }
+
+        .polaroid:nth-child(2) {
+          margin-inline: -8%;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#episodes">Skip to the episodes</a>
+
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Autonomous learning · English I</p>
+            <h1>Tales of <span class="mark">Remembrance</span></h1>
+            <p class="original-title" lang="es">Relatos del recuerdo</p>
+            <p class="lede">
+              A personal animated series of short stories about growing up:
+              school days, childhood toys, awkward crushes and the little
+              disasters that become funny memories later. Each episode is a
+              one-minute anecdote narrated in Spanish, illustrated with simple
+              animation and visited by a recurring cartoon dinosaur.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="button button--primary"
+                href="https://www.youtube.com/playlist?list=PLTdE0xHPNT0UkCYxCZQThgRtdM6DPzO_s"
+                target="_blank"
+                rel="noopener"
+              >
+                Watch the playlist on YouTube
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="button button--ghost" href="#episodes"
+                >Browse the 18 episodes</a
+              >
+            </div>
+          </div>
+
+          <div class="hero-collage" aria-hidden="true">
+            <figure class="polaroid">
+              <img
+                src="https://i.ytimg.com/vi/HszkYcZIeHU/oardefault.jpg"
+                alt=""
+                width="1080"
+                height="1350"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="polaroid">
+              <img
+                src="https://i.ytimg.com/vi/2hSbNxR7rN4/oardefault.jpg"
+                alt=""
+                width="1080"
+                height="1350"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="polaroid">
+              <img
+                src="https://i.ytimg.com/vi/vbyNLFLdoAY/oardefault.jpg"
+                alt=""
+                width="1080"
+                height="1350"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>Episodes</dt>
+            <dd>18</dd>
+          </div>
+          <div>
+            <dt>Total runtime</dt>
+            <dd>15 min</dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd>2024–2026</dd>
+          </div>
+          <div>
+            <dt>Channel</dt>
+            <dd>el vozarrón silencioso</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="about-title">
+        <div class="wrap">
+          <div class="about-grid">
+            <div>
+              <p class="section-kicker">About the project</p>
+              <h2 id="about-title">Small memories, told out loud</h2>
+              <p style="margin-top: 18px">
+                <em>Tales of Remembrance</em> is a project I started when I
+                began studying cinema and television, and later picked up again
+                for this English course. The episodes are short, self-contained
+                anecdotes: a school exam, a stolen toy, a trip to the book fair,
+                a superhero fantasy, a crush that goes wrong. The humour comes
+                from exaggeration, from hindsight and from the way ordinary
+                moments grow in memory.
+              </p>
+              <p>
+                The series is published on YouTube as
+                <em>Relatos del recuerdo</em>. This page gathers all 18 episodes
+                in one place and presents them in English, with translated
+                titles, short summaries and the details of each video.
+              </p>
+            </div>
+            <aside class="note-card">
+              <h3>About the summaries</h3>
+              <p>
+                The English titles and synopses on this page are adaptations of
+                the original Spanish titles, the videos' tags and the stories
+                themselves. They are meant to help an English-speaking reader
+                follow the series, not to replace the experience of watching
+                each episode.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="episodes" aria-labelledby="episodes-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">The episodes</p>
+              <h2 id="episodes-title">Every story in the playlist</h2>
+              <p class="section-note">
+                Episodes are listed in playlist order, newest first. Use the
+                filters to browse by year, or reverse the order.
+              </p>
+            </div>
+            <div class="controls">
+              <div
+                class="filters"
+                role="group"
+                aria-label="Filter episodes by year"
+              >
+                <button
+                  class="filter"
+                  type="button"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  All 18
+                </button>
+                <button
+                  class="filter"
+                  type="button"
+                  data-filter="2026"
+                  aria-pressed="false"
+                >
+                  2026 · 2
+                </button>
+                <button
+                  class="filter"
+                  type="button"
+                  data-filter="2025"
+                  aria-pressed="false"
+                >
+                  2025 · 3
+                </button>
+                <button
+                  class="filter"
+                  type="button"
+                  data-filter="2024"
+                  aria-pressed="false"
+                >
+                  2024 · 13
+                </button>
+              </div>
+              <button
+                class="sort-button"
+                type="button"
+                id="sort-order"
+                aria-pressed="false"
+                title="Reverse the episode order"
+              >
+                Newest first <span class="arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid" id="episode-grid">
+            <article class="card" data-year="2026">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=vbyNLFLdoAY"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 1: When I used to print my own Yu-Gi-Oh! cards"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/vbyNLFLdoAY/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about printing Yu-Gi-Oh! cards"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 01</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=vbyNLFLdoAY"
+                    target="_blank"
+                    rel="noopener"
+                    >When I used to print my own Yu-Gi-Oh! cards</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando imprimía mis propias cartas de Yu Gi Oh
+                </p>
+                <p class="synopsis">
+                  A nostalgic story about making homemade Yu-Gi-Oh! cards as a
+                  kid and playing with them as if they were the real thing.
+                </p>
+                <ul class="tags">
+                  <li>Animation</li>
+                  <li>Humor</li>
+                  <li>Nostalgia</li>
+                  <li>Yu-Gi-Oh!</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jan 27, 2026</span>
+                  <span>0:50</span>
+                  <span>220 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2026">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=EWUgRTRbFyw"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 2: When I was accused of being a thief"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/EWUgRTRbFyw/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about being accused of theft"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 02</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=EWUgRTRbFyw"
+                    target="_blank"
+                    rel="noopener"
+                    >When I was accused of being a thief</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando me acusaron de ladrón.
+                </p>
+                <p class="synopsis">
+                  A school misunderstanding turns the narrator into the prime
+                  suspect of a theft he did not commit.
+                </p>
+                <ul class="tags">
+                  <li>School</li>
+                  <li>Humor</li>
+                  <li>Misunderstanding</li>
+                  <li>Anecdote</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jan 20, 2026</span>
+                  <span>0:57</span>
+                  <span>576 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2025">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=sL50J8jZCyY"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 3: When Batman was stolen"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/sL50J8jZCyY/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about a stolen Batman toy"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 03</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=sL50J8jZCyY"
+                    target="_blank"
+                    rel="noopener"
+                    >When Batman was stolen</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando se robaron a Batman
+                </p>
+                <p class="synopsis">
+                  A toy Batman disappears and a miniature investigation begins
+                  among friends, with all the drama of a real detective case.
+                </p>
+                <ul class="tags">
+                  <li>Childhood</li>
+                  <li>Batman</li>
+                  <li>Mystery</li>
+                  <li>Comedy</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Mar 4, 2025</span>
+                  <span>0:57</span>
+                  <span>52 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2025">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=-I4dKyWVRcw"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 4: When I was Sapoman"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/-I4dKyWVRcw/oardefault.jpg"
+                  alt="Animated thumbnail for the superhero parody episode Sapoman"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 04</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=-I4dKyWVRcw"
+                    target="_blank"
+                    rel="noopener"
+                    >When I was Sapoman</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">Cuando fui Sapoman</p>
+                <p class="synopsis">
+                  A superhero parody about a very unlikely hero whose powers
+                  come from a toad, with nods to Superman and Christopher
+                  Nolan's films.
+                </p>
+                <ul class="tags">
+                  <li>Superhero</li>
+                  <li>Parody</li>
+                  <li>Superman</li>
+                  <li>Comedy</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jan 13, 2025</span>
+                  <span>1:00</span>
+                  <span>515 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2025">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=L7UYDJpFYAg"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 5: When a dinosaur wanted to eat me"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/L7UYDJpFYAg/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about a dinosaur chasing the narrator"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 05</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=L7UYDJpFYAg"
+                    target="_blank"
+                    rel="noopener"
+                    >When a dinosaur wanted to eat me</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando un dinosaurio me quería comer.
+                </p>
+                <p class="synopsis">
+                  An exaggerated childhood adventure in which the series'
+                  dinosaur becomes a giant monster, with a nod to Godzilla and
+                  Attack on Titan.
+                </p>
+                <ul class="tags">
+                  <li>Dinosaurs</li>
+                  <li>Godzilla</li>
+                  <li>Adventure</li>
+                  <li>Humor</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jan 9, 2025</span>
+                  <span>0:47</span>
+                  <span>533 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=yfeI0-igDMY"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 6: When I went to buy sulfur"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/yfeI0-igDMY/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about buying sulfur"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 06</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=yfeI0-igDMY"
+                    target="_blank"
+                    rel="noopener"
+                    >When I went to buy sulfur</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando me fui a comprar azufre.
+                </p>
+                <p class="synopsis">
+                  A childhood errand with a suspicious shopping list: the
+                  narrator is sent to buy sulfur and has to explain himself.
+                </p>
+                <ul class="tags">
+                  <li>Childhood</li>
+                  <li>Errands</li>
+                  <li>Comedy</li>
+                  <li>Cartoon</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Oct 11, 2024</span>
+                  <span>0:57</span>
+                  <span>34 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=zXTtdust5BM"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 7: When the teacher didn't have enough hatred"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/zXTtdust5BM/oardefault.jpg"
+                  alt="Animated thumbnail for the anime-inspired classroom episode"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 07</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=zXTtdust5BM"
+                    target="_blank"
+                    rel="noopener"
+                    >When the teacher didn't have enough hatred</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando al profesor le faltaba odio
+                </p>
+                <p class="synopsis">
+                  A classroom story told in the style of an anime: the teacher
+                  is missing the "hatred" that supposedly makes a great shonen
+                  mentor.
+                </p>
+                <ul class="tags">
+                  <li>School</li>
+                  <li>Anime</li>
+                  <li>Naruto</li>
+                  <li>Parody</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Aug 16, 2024</span>
+                  <span>0:46</span>
+                  <span>25 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=RifCq--vOOk"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 8: When I was left alone in the midterm exam"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/RifCq--vOOk/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about being alone during an exam"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 08</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=RifCq--vOOk"
+                    target="_blank"
+                    rel="noopener"
+                    >When I was left alone in the midterm exam</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando me quede solo en parcial
+                </p>
+                <p class="synopsis">
+                  An exam-day story: the room empties out and the narrator is
+                  left alone with the clock, the questions and his nerves.
+                </p>
+                <ul class="tags">
+                  <li>School</li>
+                  <li>Exams</li>
+                  <li>Colombia</li>
+                  <li>Comedy</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Aug 1, 2024</span>
+                  <span>0:47</span>
+                  <span>38 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=2hSbNxR7rN4"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 9: When I asked for colors at the book fair"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/2hSbNxR7rN4/oardefault.jpg"
+                  alt="Animated thumbnail for the episode at the Bogotá book fair"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 09</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=2hSbNxR7rN4"
+                    target="_blank"
+                    rel="noopener"
+                    >When I asked for colors at the book fair</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando pedí colores en la feria del libro.
+                </p>
+                <p class="synopsis">
+                  A trip to the Bogotá Book Fair becomes a funny
+                  misunderstanding when the narrator asks for "colors" and gets
+                  an unexpected answer.
+                </p>
+                <ul class="tags">
+                  <li>Book fair</li>
+                  <li>Bogotá</li>
+                  <li>Misunderstanding</li>
+                  <li>Humor</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jul 25, 2024</span>
+                  <span>0:49</span>
+                  <span>146 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=TCRexmai03c"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 10: When I interviewed DrossRotzank"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/TCRexmai03c/oardefault.jpg"
+                  alt="Animated thumbnail for the parody interview with DrossRotzank"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 10</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=TCRexmai03c"
+                    target="_blank"
+                    rel="noopener"
+                    >When I interviewed DrossRotzank</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando entreviste a DrossRotzank
+                </p>
+                <p class="synopsis">
+                  A parody radio interview with DrossRotzank, one of the most
+                  famous Spanish-speaking YouTubers, complete with the nerves of
+                  a live show.
+                </p>
+                <ul class="tags">
+                  <li>Radio</li>
+                  <li>Dross</li>
+                  <li>Parody</li>
+                  <li>YouTubers</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jul 17, 2024</span>
+                  <span>0:50</span>
+                  <span>304 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=oIWgjwMc9CU"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 11: When I insulted the whole school"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/oIWgjwMc9CU/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about insulting the whole school"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 11</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=oIWgjwMc9CU"
+                    target="_blank"
+                    rel="noopener"
+                    >When I insulted the whole school</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando le dije retrasados a todo el colegio
+                </p>
+                <p class="synopsis">
+                  A reckless comment in front of the entire school turns into
+                  chaos, embarrassment and a lesson about the consequences of
+                  what we say.
+                </p>
+                <ul class="tags">
+                  <li>School</li>
+                  <li>Mischief</li>
+                  <li>Comedy</li>
+                  <li>Consequences</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jul 12, 2024</span>
+                  <span>0:59</span>
+                  <span>663 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=HszkYcZIeHU"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 12: When I was Goku"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/HszkYcZIeHU/oardefault.jpg"
+                  alt="Animated thumbnail for the Dragon Ball episode where the narrator is Goku"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 12</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=HszkYcZIeHU"
+                    target="_blank"
+                    rel="noopener"
+                    >When I was Goku</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">Cuando fui Goku</p>
+                <p class="synopsis">
+                  A Dragon Ball–inspired fantasy in which the narrator becomes
+                  Goku and lives out a shonen battle, power-ups included.
+                </p>
+                <ul class="tags">
+                  <li>Dragon Ball</li>
+                  <li>Goku</li>
+                  <li>Anime</li>
+                  <li>Fantasy</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jun 21, 2024</span>
+                  <span>1:00</span>
+                  <span>1,952 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=qmbhbSJzJD8"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 13: When I was a cross-eyed redhead"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/qmbhbSJzJD8/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about playing a cross-eyed redhead"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 13</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=qmbhbSJzJD8"
+                    target="_blank"
+                    rel="noopener"
+                    >When I was a cross-eyed redhead</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando fui una pelirroja bizca
+                </p>
+                <p class="synopsis">
+                  A memory about playing a very specific character: a red-haired
+                  girl with a lazy eye, and the comedy that came with the role.
+                </p>
+                <ul class="tags">
+                  <li>Characters</li>
+                  <li>Roleplay</li>
+                  <li>Comedy</li>
+                  <li>Animation</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jun 17, 2024</span>
+                  <span>0:46</span>
+                  <span>67 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=howHx6QSPQE"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 14: When I stole the toilet paper"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/howHx6QSPQE/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about taking toilet paper"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 14</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=howHx6QSPQE"
+                    target="_blank"
+                    rel="noopener"
+                    >When I stole the toilet paper</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando me robe el papel higiénico
+                </p>
+                <p class="synopsis">
+                  A bathroom emergency and a small act of mischief: taking the
+                  toilet paper when no one was looking.
+                </p>
+                <ul class="tags">
+                  <li>Bathroom</li>
+                  <li>Mischief</li>
+                  <li>Childhood</li>
+                  <li>Humor</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jun 13, 2024</span>
+                  <span>1:00</span>
+                  <span>708 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=OQZeDY3XYTA"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 15: When the soap dish was stolen"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/OQZeDY3XYTA/oardefault.jpg"
+                  alt="Animated thumbnail for the mystery of the stolen soap dish"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 15</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=OQZeDY3XYTA"
+                    target="_blank"
+                    rel="noopener"
+                    >When the soap dish was stolen</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando se robaron la jabonera
+                </p>
+                <p class="synopsis">
+                  Another school-bathroom mystery: the soap dish vanishes and
+                  everyone becomes a suspect in the investigation.
+                </p>
+                <ul class="tags">
+                  <li>Bathroom</li>
+                  <li>Mystery</li>
+                  <li>School</li>
+                  <li>Memes</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Jun 5, 2024</span>
+                  <span>0:44</span>
+                  <span>54 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=BzKoUXaqLDM"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 16: When I said hello to Duolingo"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/BzKoUXaqLDM/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about greeting the Duolingo owl"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 16</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=BzKoUXaqLDM"
+                    target="_blank"
+                    rel="noopener"
+                    >When I said hello to Duolingo</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">Cuando saludé a Duolingo</p>
+                <p class="synopsis">
+                  A short, funny encounter with Duolingo's owl, a nod to the app
+                  that keeps the narrator's language-learning streak alive.
+                </p>
+                <ul class="tags">
+                  <li>Duolingo</li>
+                  <li>Language</li>
+                  <li>Memes</li>
+                  <li>Comedy</li>
+                </ul>
+                <div class="card-meta">
+                  <span>May 19, 2024</span>
+                  <span>0:32</span>
+                  <span>100 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=uONvjpfPw4I"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 17: When the girl I liked told me I was gay"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/uONvjpfPw4I/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about a crush and an awkward comment"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 17</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=uONvjpfPw4I"
+                    target="_blank"
+                    rel="noopener"
+                    >When the girl I liked told me I was gay</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando la chica que me gustaba me dijo gay
+                </p>
+                <p class="synopsis">
+                  An awkward teenage romance story about a crush, a
+                  misunderstanding and an unexpected comment that left the
+                  narrator speechless.
+                </p>
+                <ul class="tags">
+                  <li>Crush</li>
+                  <li>Teenagers</li>
+                  <li>Awkward</li>
+                  <li>Humor</li>
+                </ul>
+                <div class="card-meta">
+                  <span>May 2, 2024</span>
+                  <span>0:39</span>
+                  <span>213 views</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-year="2024">
+              <a
+                class="thumb"
+                href="https://www.youtube.com/watch?v=-Ib7_7ZVhvM"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Episode 18: When I was bullied while teaching a class"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/-Ib7_7ZVhvM/oardefault.jpg"
+                  alt="Animated thumbnail for the episode about being bullied while teaching"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                />
+                <span class="ep-badge">EP. 18</span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </a>
+              <div class="card-body">
+                <h3>
+                  <a
+                    href="https://www.youtube.com/watch?v=-Ib7_7ZVhvM"
+                    target="_blank"
+                    rel="noopener"
+                    >When I was bullied while teaching a class</a
+                  >
+                </h3>
+                <p class="card-original" lang="es">
+                  Cuando me hicieron bullying dando clase
+                </p>
+                <p class="synopsis">
+                  A more personal memory about facing bullying in front of a
+                  class, told with humour and honesty.
+                </p>
+                <ul class="tags">
+                  <li>School</li>
+                  <li>Bullying</li>
+                  <li>Memory</li>
+                  <li>Culture</li>
+                </ul>
+                <div class="card-meta">
+                  <span>Apr 6, 2024</span>
+                  <span>1:00</span>
+                  <span>65 views</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="empty" id="empty" hidden>
+            No episodes were published in that year.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <div class="footer-text">
+          <p>
+            <strong>Tales of Remembrance</strong> ·
+            <span lang="es">Relatos del recuerdo</span>
+            — Autonomous learning portfolio, English I.
+          </p>
+          <p>
+            Episodes by
+            <a
+              href="https://www.youtube.com/@elvozarronsilencioso"
+              target="_blank"
+              rel="noopener"
+              >el vozarrón silencioso</a
+            >. Video data from
+            <a
+              href="https://www.youtube.com/playlist?list=PLTdE0xHPNT0UkCYxCZQThgRtdM6DPzO_s"
+              target="_blank"
+              rel="noopener"
+              >YouTube</a
+            >.
+          </p>
+        </div>
+        <nav
+          class="socials"
+          aria-label="el vozarrón silencioso on social media"
+        >
+          <span class="socials-label">Follow</span>
+          <a
+            class="social social--yt"
+            href="https://www.youtube.com/@elvozarronsilencioso"
+            target="_blank"
+            rel="noopener"
+            aria-label="YouTube"
+            title="YouTube"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12a31.7 31.7 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.7 31.7 0 0 0 24 12a31.7 31.7 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="social social--ig"
+            href="https://www.instagram.com/elvozarronsilencioso/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.311.975.975 1.249 2.242 1.311 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.336 2.633-1.311 3.608-.975.975-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.336-3.608-1.311-.975-.975-1.249-2.242-1.311-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.336-2.633 1.311-3.608.975-.975 2.242-1.249 3.608-1.311C8.416 2.175 8.796 2.163 12 2.163Zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.058-1.28.072-1.689.072-4.948s-.014-3.668-.072-4.948c-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"
+              />
+            </svg>
+          </a>
+          <a
+            class="social social--tt"
+            href="https://www.tiktok.com/@elvozarronsilenci"
+            target="_blank"
+            rel="noopener"
+            aria-label="TikTok"
+            title="TikTok"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"
+              />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var buttons = Array.prototype.slice.call(
+          document.querySelectorAll(".filter"),
+        );
+        var cards = Array.prototype.slice.call(
+          document.querySelectorAll(".card"),
+        );
+        var empty = document.getElementById("empty");
+
+        function applyFilter(value) {
+          var visible = 0;
+
+          cards.forEach(function (card) {
+            var show =
+              value === "all" || card.getAttribute("data-year") === value;
+            card.hidden = !show;
+            if (show) visible += 1;
+          });
+
+          buttons.forEach(function (button) {
+            button.setAttribute(
+              "aria-pressed",
+              button.getAttribute("data-filter") === value ? "true" : "false",
+            );
+          });
+
+          empty.hidden = visible !== 0;
+        }
+
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            applyFilter(button.getAttribute("data-filter"));
+          });
+        });
+
+        var sortButton = document.getElementById("sort-order");
+        var reversed = false;
+
+        sortButton.addEventListener("click", function () {
+          reversed = !reversed;
+
+          cards.forEach(function (card, index) {
+            card.style.order = reversed ? String(cards.length - 1 - index) : "";
+          });
+
+          sortButton.setAttribute("aria-pressed", reversed ? "true" : "false");
+          sortButton.innerHTML = reversed
+            ? 'Oldest first <span class="arrow" aria-hidden="true">↑</span>'
+            : 'Newest first <span class="arrow" aria-hidden="true">↓</span>';
+        });
+      })();
+    </script>
+  </body>
+</html>
