@@ -30,7 +30,7 @@ jobs:
       - name: Prepare website
         run: |
           mkdir -p _site
-          cp -r index.html tales-episodes.js _site/
+          cp -r index.html tales-episodes.js tales.css tales.js _site/
 
           # Copy other website assets if they exist
           [ ! -d assets ] || cp -r assets _site/
