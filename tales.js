@@ -84,6 +84,11 @@
   const canOpenDialog = typeof dialog.showModal === "function";
   const modalContent = dialog.querySelector(".modal-content");
   const modalClose = document.getElementById("modal-close");
+  const modalPrevious = document.getElementById("modal-previous");
+  const modalNext = document.getElementById("modal-next");
+  const modalNavigationStatus = document.getElementById(
+    "modal-navigation-status",
+  );
   const modalImage = document.getElementById("modal-image");
   const modalEp = document.getElementById("modal-ep");
   const modalTitle = document.getElementById("modal-title");
@@ -100,6 +105,9 @@
   const scriptOriginal = document.getElementById("modal-script-original");
   const scriptSpanish = document.getElementById("modal-script-es");
   const scriptEnglish = document.getElementById("modal-script-en");
+  const detailsByCard = new Map();
+  let modalSequence = [];
+  let activeEpisodeIndex = -1;
   let lastTrigger;
 
   function formatDuration(seconds) {
@@ -143,7 +151,7 @@
     container.replaceChildren(...paragraphs);
   }
 
-  function openEpisode(episode, display, trigger) {
+  function renderEpisode({ episode, display }) {
     modalImage.hidden = false;
     modalImage.src = display.thumbnailSrc;
     hideFailedThumbnail(modalImage);
@@ -174,8 +182,43 @@
       episode.script?.en,
       "The English translation is not available yet.",
     );
+    modalPrevious.disabled = activeEpisodeIndex === 0;
+    modalNext.disabled = activeEpisodeIndex === modalSequence.length - 1;
+  }
+
+  function openEpisode(card, trigger) {
+    modalSequence = [...grid.children].filter(
+      (entry) => !entry.hidden && detailsByCard.has(entry),
+    );
+    activeEpisodeIndex = modalSequence.indexOf(card);
     lastTrigger = trigger;
+    modalNavigationStatus.textContent = "";
+    renderEpisode(detailsByCard.get(card));
     showDialog(dialog, modalContent);
+  }
+
+  function navigateEpisode(offset) {
+    if (
+      !dialog.open ||
+      scriptDialog.open ||
+      dialog.classList.contains("is-closing")
+    )
+      return;
+
+    const nextIndex = activeEpisodeIndex + offset;
+    const nextCard = modalSequence[nextIndex];
+    if (!nextCard) return;
+
+    const control = offset < 0 ? modalPrevious : modalNext;
+    const controlHadFocus = document.activeElement === control;
+    activeEpisodeIndex = nextIndex;
+    const details = detailsByCard.get(nextCard);
+    renderEpisode(details);
+    modalContent.scrollTop = 0;
+    modalNavigationStatus.textContent = `${details.display.title}. Episode ${nextIndex + 1} of ${modalSequence.length}.`;
+    if (controlHadFocus && control.disabled) {
+      (offset < 0 ? modalNext : modalPrevious).focus({ preventScroll: true });
+    }
   }
 
   function closeDialog(target) {
@@ -242,6 +285,22 @@
   scriptButton.addEventListener("click", () =>
     showDialog(scriptDialog, scriptContent),
   );
+  modalPrevious.addEventListener("click", () => navigateEpisode(-1));
+  modalNext.addEventListener("click", () => navigateEpisode(1));
+  dialog.addEventListener("keydown", (event) => {
+    if (
+      (event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+
+    event.preventDefault();
+    navigateEpisode(event.key === "ArrowLeft" ? -1 : 1);
+  });
 
   for (const [index, card] of cards.entries()) {
     const episode = detailsById.get(card.dataset.videoId);
@@ -258,14 +317,13 @@
       thumbnailSrc: card.querySelector(".card-image").getAttribute("src"),
       videoUrl: link.href,
     };
+    detailsByCard.set(card, { episode, display });
     const trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = link.className;
     trigger.textContent = title;
     trigger.setAttribute("aria-haspopup", "dialog");
-    trigger.addEventListener("click", () =>
-      openEpisode(episode, display, trigger),
-    );
+    trigger.addEventListener("click", () => openEpisode(card, trigger));
     link.replaceWith(trigger);
   }
 })();

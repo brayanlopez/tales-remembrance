@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Tales of Remembrance is a Spanish-language animated series about school mishaps, everyday mix-ups, and strange dreams, with English summaries and original scripts."
+      content="Tales of Remembrance is a Spanish-language animated series about school mishaps, everyday mix-ups, and strange dreams, with English summaries and bilingual scripts."
     />
     <title>Tales of Remembrance — An Animated Story Project</title>
     <link rel="stylesheet" href="./tales.css" />
@@ -139,7 +139,7 @@
                     When I used to print my own Yu-Gi-Oh! cards
                   </a>
                 </h3>
-                <p>The narrator remembers printing his own Yu-Gi-Oh! cards.</p>
+                <p>Tired of buying packs full of duplicates and unfamiliar cards, he prints the famous monsters from the Yu-Gi-Oh! anime. His friends refuse to duel with his homemade paper cards.</p>
               </div>
             </article>
             <article class="card" data-video-id="EWUgRTRbFyw" data-year="2026">
@@ -592,15 +592,14 @@
                 The series is published on YouTube as
                 <em>Relatos del recuerdo</em>. This page gathers all
                 <span data-episode-count>18</span> episodes with English titles
-                and summaries, video details, and original Spanish scripts.
+                and summaries, plus video details.
               </p>
             </div>
             <aside class="note-card">
               <h3>About the scripts</h3>
               <p>
-                The English summaries draw on the original Spanish scripts.
                 Choose <strong>View script</strong> in an episode’s details to
-                read the original.
+                read the original Spanish script and its English translation.
               </p>
             </aside>
           </div>
@@ -765,6 +764,31 @@
           </div>
         </div>
       </div>
+      <button
+        class="modal-arrow modal-arrow--previous"
+        type="button"
+        id="modal-previous"
+        aria-label="Previous episode"
+        aria-keyshortcuts="ArrowLeft"
+        disabled
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        class="modal-arrow modal-arrow--next"
+        type="button"
+        id="modal-next"
+        aria-label="Next episode"
+        aria-keyshortcuts="ArrowRight"
+        disabled
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+      <p
+        class="modal-navigation-status"
+        id="modal-navigation-status"
+        role="status"
+      ></p>
     </dialog>
 
     <dialog

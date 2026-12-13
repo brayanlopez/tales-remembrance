@@ -737,8 +737,88 @@ body.modal-open {
   }
 }
 
+#episode-modal {
+  --arrow-size: 44px;
+  --arrow-gap: 12px;
+  width: min(
+    calc(820px + 2 * (var(--arrow-size) + var(--arrow-gap))),
+    calc(100% - 24px)
+  );
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#episode-modal[open] {
+  display: grid;
+  grid-template-columns: var(--arrow-size) minmax(0, 1fr) var(--arrow-size);
+  grid-template-areas: "previous panel next";
+  align-items: center;
+  gap: var(--arrow-gap);
+}
+
 .modal-panel {
+  grid-area: panel;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 34px);
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 24px 72px rgba(51, 38, 42, 0.38);
+}
+
+.modal-arrow {
+  display: grid;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-arrow--previous {
+  grid-area: previous;
+  justify-self: start;
+}
+
+.modal-arrow--next {
+  grid-area: next;
+  justify-self: end;
+}
+
+.modal-arrow:not(:disabled):hover {
+  background: var(--mint);
+}
+
+.modal-arrow:focus-visible {
+  outline-color: var(--white);
+}
+
+.modal-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.modal-navigation-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .modal-content,
@@ -752,6 +832,7 @@ body.modal-open {
 .modal-content {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  min-height: 0;
 }
 
 .modal-content:focus-visible,
@@ -1151,6 +1232,21 @@ footer {
 }
 
 @media (max-width: 640px) {
+  #episode-modal {
+    width: calc(100% - 32px);
+  }
+
+  #episode-modal[open] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "panel panel"
+      "previous next";
+  }
+
+  .modal-panel {
+    max-height: calc(100dvh - 34px - var(--arrow-size) - var(--arrow-gap));
+  }
+
   .modal-content {
     grid-template-columns: minmax(0, 1fr);
   }
